@@ -1,14 +1,24 @@
 'use strict';
 const $ = (s) => document.querySelector(s);
 
+const ICONS = {
+  injuries: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>',
+  policy_number: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>',
+  vehicle_number: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 12h10"/></svg>',
+  incident_time: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+  location: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-6-5.3-6-10a6 6 0 1 1 12 0c0 4.7-6 10-6 10z"/><circle cx="12" cy="11" r="2"/></svg>',
+  damaged_parts: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9l-3.8 3.8z"/></svg>',
+  third_party: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
+};
+
 const FIELDS = [
-  ['injuries', 'Anyone hurt', '🩺'],
-  ['policy_number', 'Policy number', '📄'],
-  ['vehicle_number', 'Vehicle number', '🚗'],
-  ['incident_time', 'When', '🕒'],
-  ['location', 'Where', '📍'],
-  ['damaged_parts', 'Damaged parts', '🔧'],
-  ['third_party', 'Third party', '🚙'],
+  ['injuries', 'Anyone hurt', ICONS.injuries],
+  ['policy_number', 'Policy number', ICONS.policy_number],
+  ['vehicle_number', 'Vehicle number', ICONS.vehicle_number],
+  ['incident_time', 'When', ICONS.incident_time],
+  ['location', 'Where', ICONS.location],
+  ['damaged_parts', 'Damaged parts', ICONS.damaged_parts],
+  ['third_party', 'Third party', ICONS.third_party],
 ];
 
 const SAMPLES = [
@@ -18,7 +28,7 @@ const SAMPLES = [
   { label: '4. No hurt + 3rd party', text: 'koi ghayal nahi hai, car ka number MH 12 AB 1234 tha' },
   { label: '5. Fix MX → MK', text: 'nahi, MX nahi, MK' },
   { label: '6. Confirm Yes', text: 'haan, sab sahi hai' },
-  { label: '🚨 Injury / 112', text: 'ek aadmi ko chot lagi hai, khoon aa raha hai', danger: true },
+  { label: 'Injury / 112', text: 'ek aadmi ko chot lagi hai, khoon aa raha hai', danger: true },
 ];
 
 const STATE_CODES = {
@@ -78,7 +88,7 @@ function bubble(who, text, opts = {}) {
       const rb = document.createElement('button');
       rb.type = 'button';
       rb.className = 'replay-btn';
-      rb.textContent = '🔊 Replay';
+      rb.textContent = 'Replay';
       rb.onclick = () => speak(opts.speech);
       rightWrap.append(rb);
     }
@@ -204,7 +214,7 @@ function renderClaim() {
   $('#emergency').hidden = S.phase !== 'paused';
   if (S.phase === 'paused' && c.location) {
     $('#emLoc').hidden = false;
-    $('#emLoc').textContent = '📍 ' + c.location;
+    $('#emLoc').textContent = c.location;
   } else {
     $('#emLoc').hidden = true;
   }

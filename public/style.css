@@ -113,11 +113,10 @@ code {
 .cs-logo {
   display: grid;
   place-items: center;
-  border-radius: 12px;
-  box-shadow: 0 6px 24px rgba(255, 176, 32, 0.25);
-  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+  border-radius: 9px;
+  transition: transform 0.2s ease;
 }
-.brand:hover .cs-logo { transform: translateY(-1px) scale(1.05); box-shadow: 0 10px 30px rgba(255, 176, 32, 0.4); }
+.brand:hover .cs-logo { transform: scale(1.04); }
 
 /* Sliding pill tab bar */
 .nav-tabs {
@@ -188,17 +187,16 @@ code {
 .ghost.on { border-color: var(--amber); color: var(--amber); background: #261b07; }
 
 .btn-amber {
-  background: linear-gradient(135deg, #ffd06b, var(--amber));
-  color: #160e00;
+  background: var(--amber);
+  color: #120c00;
   border: 0;
-  border-radius: 999px;
+  border-radius: 8px;
   padding: 9px 18px;
   font-size: 13px;
   font-weight: 700;
-  box-shadow: 0 8px 24px rgba(255, 176, 32, 0.25);
-  transition: 0.18s ease;
+  transition: 0.16s ease;
 }
-.btn-amber:hover { filter: brightness(1.07); transform: translateY(-1px); box-shadow: 0 10px 28px rgba(255, 176, 32, 0.35); }
+.btn-amber:hover { background: #ffc04d; transform: translateY(-1px); }
 
 .eq { display: inline-flex; align-items: center; gap: 2px; height: 13px; }
 .eq i { display: block; width: 2.5px; height: 6px; background: currentColor; border-radius: 2px; opacity: 0.65; }
@@ -222,8 +220,8 @@ code {
   transition: 0.18s ease;
 }
 .pill-btn:hover { border-color: var(--line-hi); background: var(--panel3); transform: translateY(-1px); }
-.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--amber); }
-.dot.ok { background: var(--green); box-shadow: 0 0 10px var(--green); }
+.dot { width: 7px; height: 7px; border-radius: 50%; background: var(--amber); }
+.dot.ok { background: var(--green); }
 .dot.sim { background: var(--blue); }
 
 .pill {
@@ -423,7 +421,6 @@ code {
   background: var(--amber);
   color: #160e00;
   border-color: var(--amber);
-  box-shadow: 0 0 12px rgba(255, 176, 32, 0.4);
 }
 .step.done { color: var(--green); }
 .step.done span { background: var(--green); color: #04170e; border-color: var(--green); }
@@ -545,7 +542,7 @@ code {
 .mono-pct { font: 700 11px var(--m); color: var(--text); }
 .segs { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; }
 .segs i { display: block; height: 5px; border-radius: 99px; background: var(--line); transition: 0.35s ease; }
-.segs i.on { background: linear-gradient(90deg, var(--amber), var(--green)); box-shadow: 0 0 10px rgba(47, 224, 154, 0.28); }
+.segs i.on { background: var(--green); }
 .segs i.bad { background: var(--red); }
 
 /* ---------- Checklist ---------- */
@@ -563,13 +560,15 @@ code {
 }
 .fields li .ico {
   width: 24px; height: 24px;
-  border-radius: 8px;
+  border-radius: 7px;
   background: rgba(255, 255, 255, 0.04);
+  color: var(--mut);
   display: grid;
   place-items: center;
-  font-size: 13px;
   margin-top: 1px;
 }
+.fields li.ok .ico { color: var(--green); background: rgba(47, 224, 154, 0.1); }
+.fields li.bad .ico { color: var(--red); background: rgba(255, 77, 79, 0.12); }
 .fields li .d {
   width: 20px; height: 20px;
   border-radius: 50%;
@@ -826,26 +825,24 @@ code {
 .mic {
   --lvl: 0;
   position: relative;
-  width: 78px; height: 78px;
+  width: 74px; height: 74px;
   border-radius: 50%;
   border: 0;
-  background: radial-gradient(circle at 35% 30%, #ffd882, var(--amber) 58%, #d68000);
-  color: #1a1100;
+  background: var(--amber);
+  color: #160e00;
   display: grid;
   place-items: center;
-  box-shadow: 0 10px 36px rgba(255, 176, 32, 0.35);
   touch-action: none;
   user-select: none;
   -webkit-user-select: none;
-  transition: transform 0.1s, background 0.2s, box-shadow 0.2s;
-  transform: scale(calc(1 + var(--lvl) * 0.14));
+  transition: transform 0.1s, background 0.18s;
+  transform: scale(calc(1 + var(--lvl) * 0.12));
 }
-.mic:hover:not(:disabled) { box-shadow: 0 12px 42px rgba(255, 176, 32, 0.5); }
-.mic .r { position: absolute; inset: 0; border-radius: 50%; border: 2px solid var(--amber); opacity: 0; pointer-events: none; }
+.mic:hover:not(:disabled) { background: #ffc04d; }
+.mic .r { position: absolute; inset: 0; border-radius: 50%; border: 1.5px solid var(--amber); opacity: 0; pointer-events: none; }
 .mic.rec {
-  background: radial-gradient(circle at 35% 30%, #ff8b8d, var(--red) 60%, #bf2224);
+  background: var(--red);
   color: #fff;
-  box-shadow: 0 10px 44px rgba(255, 77, 79, 0.55);
 }
 .mic.rec .r { border-color: var(--red); animation: ring 1.4s infinite; }
 .mic.rec .r2 { animation-delay: 0.7s; }

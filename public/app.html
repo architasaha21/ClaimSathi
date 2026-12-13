@@ -12,35 +12,16 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="bg-ambient" aria-hidden="true">
-  <span class="orb orb-1"></span>
-  <span class="orb orb-2"></span>
-  <span class="orb orb-3"></span>
-  <div class="bg-grid"></div>
-</div>
 
 <!-- Clean Focused Workbench Header -->
 <header class="navbar">
   <div class="nav-inner">
     <a class="brand" href="/">
       <span class="logo cs-logo" aria-hidden="true">
-        <svg viewBox="0 0 40 40" width="38" height="38" fill="none">
-          <defs>
-            <linearGradient id="csBg" x1="4" y1="2" x2="36" y2="38" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#ffe08a"/>
-              <stop offset="50%" stop-color="#ffb020"/>
-              <stop offset="100%" stop-color="#d97706"/>
-            </linearGradient>
-            <linearGradient id="csBevel" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#ffffff" stop-opacity="0.65"/>
-              <stop offset="100%" stop-color="#78350f" stop-opacity="0.4"/>
-            </linearGradient>
-          </defs>
-          <rect x="2" y="2" width="36" height="36" rx="11" fill="url(#csBg)" stroke="url(#csBevel)" stroke-width="1.4"/>
-          <rect x="4.5" y="4.5" width="31" height="31" rx="8.5" fill="#0b0f18" fill-opacity="0.9"/>
-          <path d="M18.6 14.5C17.4 13.2 15.6 12.6 13.8 12.9C10.9 13.4 9.2 16.1 9.2 20C9.2 23.9 11 26.7 13.9 27.1C15.7 27.4 17.5 26.8 18.6 25.4" stroke="#f8fafc" stroke-width="2.7" stroke-linecap="round"/>
-          <path d="M29.8 15.2C29.1 13.6 27.3 12.8 25.2 12.8C22.7 12.8 21.1 14.1 21.1 15.9C21.1 18.1 23.2 18.9 25.6 19.6C28.2 20.3 30.2 21.2 30.2 23.8C30.2 26 28.2 27.3 25.3 27.3C23 27.3 21.2 26.3 20.4 24.6" stroke="url(#csBg)" stroke-width="2.7" stroke-linecap="round"/>
-          <circle cx="31.5" cy="8.5" r="2.1" fill="#2fe09a"/>
+        <svg viewBox="0 0 40 40" width="32" height="32" fill="none">
+          <rect x="1.5" y="1.5" width="37" height="37" rx="9" fill="#0f1522" stroke="#2c374e" stroke-width="1.5"/>
+          <path d="M18.4 14.5C17.2 13.2 15.5 12.7 13.8 13C11 13.5 9.4 16.1 9.4 20C9.4 23.9 11.1 26.5 13.9 27C15.6 27.3 17.3 26.7 18.4 25.4" stroke="#f8fafc" stroke-width="2.6" stroke-linecap="round"/>
+          <path d="M29.6 15.2C28.9 13.7 27.2 12.9 25.2 12.9C22.8 12.9 21.2 14.2 21.2 15.9C21.2 18 23.2 18.8 25.5 19.5C28.1 20.2 30 21.1 30 23.7C30 25.9 28.1 27.1 25.3 27.1C23.1 27.1 21.3 26.2 20.5 24.5" stroke="#ffb020" stroke-width="2.6" stroke-linecap="round"/>
         </svg>
       </span>
       <div>
@@ -78,7 +59,6 @@
   <!-- Setup / Preview Banners -->
   <div id="banner" class="banner" hidden>
     <div class="banner-body">
-      <span class="banner-ico" aria-hidden="true">⚡</span>
       <div>
         <b>Gnani AI key not connected yet.</b>
         <span>Add <code>GNANI_API_KEY</code> from <code>app.gnani.ai/voice</code> to enable live Prisma STT, Evon LLM, and Timbre TTS — or explore the UI offline right now.</span>
@@ -91,7 +71,7 @@
   </div>
 
   <div id="previewBar" class="preview-bar" hidden>
-    <span>🧪 <b>Offline UI Preview Mode</b> — running local simulated extraction (no Gnani API calls).</span>
+    <span><b>Offline UI Preview Mode</b> — running local simulated extraction (no Gnani API calls).</span>
     <button id="exitPreviewBtn" class="ghost" type="button">Connect Real Gnani AI</button>
   </div>
 
@@ -157,7 +137,7 @@
         <h2>Call 112 right now</h2>
         <p>Someone may be hurt. Your claim is <b>safely paused</b> — emergency medical help comes first.</p>
         <div class="erow">
-          <a class="call" href="tel:112">📞 Call 112 Emergency</a>
+          <a class="call" href="tel:112">Call 112 Emergency</a>
           <button id="resumeBtn" class="ghost em-resume" type="button">Help is arranged · Resume claim</button>
         </div>
       </div>
@@ -228,7 +208,7 @@
           <button id="saveKeyBtn" class="btn-amber" type="button">Save to .env</button>
         </div>
         <div class="test-row">
-          <button id="testConnBtn" class="ghost" type="button">⚡ Test Live Gnani Connection</button>
+          <button id="testConnBtn" class="ghost" type="button">Test Live Gnani Connection</button>
           <span id="testResult" class="test-res"></span>
         </div>
       </div>
