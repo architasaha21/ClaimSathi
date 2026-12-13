@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#06080e">
+<title>ClaimSathi Workbench · Live Voice Claim Intake</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='10' fill='%23ffb020'/%3E%3Ctext x='18' y='24' text-anchor='middle' font-family='system-ui,sans-serif' font-weight='900' font-size='16' fill='%2306080e'%3ECS%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="bg-ambient" aria-hidden="true">
+  <span class="orb orb-1"></span>
+  <span class="orb orb-2"></span>
+  <span class="orb orb-3"></span>
+  <div class="bg-grid"></div>
+</div>
+
+<!-- Clean Focused Workbench Header -->
+<header class="navbar">
+  <div class="nav-inner">
+    <a class="brand" href="/">
+      <span class="logo cs-logo" aria-hidden="true">
+        <svg viewBox="0 0 40 40" width="38" height="38" fill="none">
+          <defs>
+            <linearGradient id="csBg" x1="4" y1="2" x2="36" y2="38" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#ffe08a"/>
+              <stop offset="50%" stop-color="#ffb020"/>
+              <stop offset="100%" stop-color="#d97706"/>
+            </linearGradient>
+            <linearGradient id="csBevel" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#ffffff" stop-opacity="0.65"/>
+              <stop offset="100%" stop-color="#78350f" stop-opacity="0.4"/>
+            </linearGradient>
+          </defs>
+          <rect x="2" y="2" width="36" height="36" rx="11" fill="url(#csBg)" stroke="url(#csBevel)" stroke-width="1.4"/>
+          <rect x="4.5" y="4.5" width="31" height="31" rx="8.5" fill="#0b0f18" fill-opacity="0.9"/>
+          <path d="M18.6 14.5C17.4 13.2 15.6 12.6 13.8 12.9C10.9 13.4 9.2 16.1 9.2 20C9.2 23.9 11 26.7 13.9 27.1C15.7 27.4 17.5 26.8 18.6 25.4" stroke="#f8fafc" stroke-width="2.7" stroke-linecap="round"/>
+          <path d="M29.8 15.2C29.1 13.6 27.3 12.8 25.2 12.8C22.7 12.8 21.1 14.1 21.1 15.9C21.1 18.1 23.2 18.9 25.6 19.6C28.2 20.3 30.2 21.2 30.2 23.8C30.2 26 28.2 27.3 25.3 27.3C23 27.3 21.2 26.3 20.4 24.6" stroke="url(#csBg)" stroke-width="2.7" stroke-linecap="round"/>
+          <circle cx="31.5" cy="8.5" r="2.1" fill="#2fe09a"/>
+        </svg>
+      </span>
+      <div>
+        <div class="brand-row">
+          <b>ClaimSathi</b>
+          <span class="badge-track">Workbench</span>
+        </div>
+        <small>Say it. We file it.</small>
+      </div>
+    </a>
+
+    <div class="nav-actions">
+      <a href="/" class="ghost">← Home</a>
+
+      <button id="gnaniBtn" class="pill-btn" type="button" title="Configure & test Gnani AI integration">
+        <span class="dot" id="gnaniDot"></span>
+        <span id="gnaniLabel">Gnani AI</span>
+        <svg viewBox="0 0 20 20" width="14" height="14" fill="currentColor" opacity="0.65"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+      </button>
+
+      <button id="noiseBtn" class="ghost" type="button" title="Play synthetic traffic noise to test accuracy">
+        <span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span id="noiseTxt">Traffic Noise: Off</span>
+      </button>
+
+      <span id="pill" class="pill" data-s="idle">
+        <i></i>
+        <em>Ready</em>
+      </span>
+    </div>
+  </div>
+</header>
+
+<div class="page-shell">
+  <!-- Setup / Preview Banners -->
+  <div id="banner" class="banner" hidden>
+    <div class="banner-body">
+      <span class="banner-ico" aria-hidden="true">⚡</span>
+      <div>
+        <b>Gnani AI key not connected yet.</b>
+        <span>Add <code>GNANI_API_KEY</code> from <code>app.gnani.ai/voice</code> to enable live Prisma STT, Evon LLM, and Timbre TTS — or explore the UI offline right now.</span>
+      </div>
+    </div>
+    <div class="banner-actions">
+      <button id="bannerConnect" class="btn-amber" type="button">Connect Gnani AI</button>
+      <button id="bannerPreview" class="ghost" type="button">Try UI Preview</button>
+    </div>
+  </div>
+
+  <div id="previewBar" class="preview-bar" hidden>
+    <span>🧪 <b>Offline UI Preview Mode</b> — running local simulated extraction (no Gnani API calls).</span>
+    <button id="exitPreviewBtn" class="ghost" type="button">Connect Real Gnani AI</button>
+  </div>
+
+  <!-- Uncluttered Full-Focus Voice Workbench -->
+  <main id="workbench" class="grid">
+    <aside class="claim" id="claim">
+      <div class="stepper" id="stepper" aria-label="Claim progress stages">
+        <div class="step active" data-step="collect"><span>1</span>Intake</div>
+        <div class="step-line"></div>
+        <div class="step" data-step="confirm"><span>2</span>Read-back</div>
+        <div class="step-line"></div>
+        <div class="step" data-step="done"><span>3</span>Filed</div>
+      </div>
+
+      <div class="plate-card">
+        <div class="plate-head">
+          <span class="plate-cap">Vehicle Registration</span>
+          <div class="plate-badges">
+            <span class="state-tag" id="stateTag" hidden></span>
+            <div class="ref" id="ref">DRAFT</div>
+          </div>
+        </div>
+        <div class="plate-wrap">
+          <div class="plate" id="plate">
+            <span class="ind" aria-hidden="true">
+              <span class="chakra"></span>
+              <b>IND</b>
+            </span>
+            <span class="num" id="plateNum">KA 00 XX 0000</span>
+            <span class="rivet r-l" aria-hidden="true"></span>
+            <span class="rivet r-r" aria-hidden="true"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="prog-card">
+        <div class="prog-top">
+          <span id="progTxt">0 / 7 fields captured</span>
+          <span id="progPct" class="mono-pct">0%</span>
+        </div>
+        <div class="segs" id="segs" aria-hidden="true">
+          <i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+        </div>
+      </div>
+
+      <ul class="fields" id="fields"></ul>
+
+      <div class="actions">
+        <button id="copyBtn" class="ghost" type="button" disabled>Copy JSON</button>
+        <button id="dlBtn" class="ghost" type="button" disabled>Download</button>
+        <button id="resetBtn" class="ghost" type="button">New claim</button>
+      </div>
+      <p class="fine">Synthetic demo data only · Strict server validation · No promises on approval, amount or fault</p>
+    </aside>
+
+    <section class="talk">
+      <div id="emergency" class="emergency" hidden>
+        <div class="hz"></div>
+        <div class="em-top">
+          <span class="sos-badge">SOS · PRIORITY 1</span>
+          <span class="em-loc" id="emLoc" hidden></span>
+        </div>
+        <h2>Call 112 right now</h2>
+        <p>Someone may be hurt. Your claim is <b>safely paused</b> — emergency medical help comes first.</p>
+        <div class="erow">
+          <a class="call" href="tel:112">📞 Call 112 Emergency</a>
+          <button id="resumeBtn" class="ghost em-resume" type="button">Help is arranged · Resume claim</button>
+        </div>
+      </div>
+
+      <div id="chat" class="chat" aria-live="polite"></div>
+
+      <div class="chips-wrap">
+        <span class="chips-lbl">Quick test phrases (click to simulate a turn):</span>
+        <div class="chips" id="chips"></div>
+      </div>
+
+      <div class="dock">
+        <div class="wave-row">
+          <canvas id="wave" width="480" height="36" aria-hidden="true"></canvas>
+          <button id="modeBtn" class="mode-pill" type="button" title="Switch between Hold-to-Talk and Tap-to-Talk">Mode: Hold</button>
+        </div>
+        <div class="controls-row">
+          <form id="typed" autocomplete="off">
+            <input id="typedIn" placeholder="Speak or type here (any language / Hinglish)…" aria-label="Type a message">
+            <button class="send" type="submit" aria-label="Send message">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M3.4 20.4l17.45-7.48a1 1 0 000-1.84L3.4 3.6a.993.993 0 00-1.39.91L2 9.12c0 .5.37.93.87.99L17 12 2.87 13.88c-.5.07-.87.5-.87 1l.01 4.61c0 .71.73 1.2 1.39.91z"/></svg>
+            </button>
+          </form>
+          <div class="micwrap">
+            <button id="mic" class="mic" type="button" aria-label="Hold to talk">
+              <span class="r r1"></span>
+              <span class="r r2"></span>
+              <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                <rect x="9" y="3" width="6" height="12" rx="3" fill="currentColor"/>
+                <path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>
+              </svg>
+            </button>
+            <span class="hint" id="hint">Hold or Space</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<footer class="site-footer compact-footer">
+  <div class="footer-bottom">
+    <span>Built for <b>HackOdisha 6.0</b> · ClaimSathi Workbench (Prisma v3.0 · Evon v3.5 · Timbre v3.0)</span>
+    <span><a href="/">← Back to Product Overview</a></span>
+  </div>
+</footer>
+
+<!-- Gnani AI Integration Modal -->
+<div id="gnaniModal" class="modal-backdrop" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="gnaniTitle">
+    <div class="modal-head">
+      <div>
+        <h3 id="gnaniTitle">Gnani AI Integration Studio</h3>
+        <p>Configure Prisma v3.0, Evon v3.5 &amp; Timbre v3.0 on <code>api.vachana.ai</code></p>
+      </div>
+      <button id="closeModal" class="icon-btn" type="button" aria-label="Close">✕</button>
+    </div>
+
+    <div class="modal-body">
+      <div class="m-card">
+        <div class="m-card-head">
+          <span>1. API Key &amp; Server Connection</span>
+          <span id="keyBadge" class="tag">Checking…</span>
+        </div>
+        <p class="m-help">Get a single API key for Prisma, Evon, and Timbre at <a href="https://app.gnani.ai/voice" target="_blank" rel="noopener">app.gnani.ai/voice</a>. Your key stays server-side in <code>.env</code>.</p>
+        <div id="localKeyBox" class="key-row" hidden>
+          <input id="apiKeyInput" type="password" placeholder="Paste GNANI_API_KEY here…" autocomplete="off">
+          <button id="saveKeyBtn" class="btn-amber" type="button">Save to .env</button>
+        </div>
+        <div class="test-row">
+          <button id="testConnBtn" class="ghost" type="button">⚡ Test Live Gnani Connection</button>
+          <span id="testResult" class="test-res"></span>
+        </div>
+      </div>
+
+      <div class="m-card">
+        <div class="m-card-head">
+          <span>2. Voice &amp; Accuracy Controls (Live)</span>
+          <span class="tag ok">No restart needed</span>
+        </div>
+        <div class="ctrl-grid">
+          <label class="field-lbl">
+            <span>Timbre v3.0 Voice</span>
+            <div class="voice-pick">
+              <select id="voiceSel"></select>
+              <button id="previewVoiceBtn" class="ghost" type="button">▶ Test</button>
+            </div>
+          </label>
+          <label class="field-lbl">
+            <span>Prisma v3.0 Context Hints</span>
+            <button id="ctxToggleBtn" class="ghost toggle-btn" type="button">Context: ON (keyterms + topic)</button>
+          </label>
+        </div>
+        <label class="field-lbl" style="margin-top:10px">
+          <span>Prisma STT Transport</span>
+          <div class="seg-choice" id="sttModeGroup">
+            <button type="button" data-stt="rest" class="active">REST Push-to-Talk (Stable)</button>
+            <button type="button" data-stt="ws">Realtime WebSocket Stream (Beta)</button>
+          </div>
+          <small class="m-note">WebSocket relays raw 16 kHz PCM via <code>/api/stt/stream</code> → <code>wss://api.vachana.ai/stt/v3/stream</code> and falls back to REST automatically if needed.</small>
+        </label>
+      </div>
+
+      <div class="m-card">
+        <div class="m-card-head">
+          <span>3. Models Wired</span>
+        </div>
+        <div class="models-grid">
+          <div class="model-box"><b>Prisma v3.0</b><small>indic-auto · transcribe</small><span>STT + code-mix</span></div>
+          <div class="model-box"><b>Evon v3.5</b><small>JSON extract + reply</small><span>Low-latency LLM</span></div>
+          <div class="model-box"><b>Timbre v3.0</b><small>24 kHz linear PCM WAV</small><span>Indian neural TTS</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>

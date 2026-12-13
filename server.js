@@ -344,7 +344,8 @@ const server = http.createServer(async (req, res) => {
       return send(res, 404, { error: 'Not found' });
     }
     // static
-    let p = path.normalize(decodeURIComponent(url.pathname === '/' ? '/index.html' : url.pathname));
+    const routePath = url.pathname === '/' ? '/index.html' : url.pathname === '/app' ? '/app.html' : url.pathname;
+    let p = path.normalize(decodeURIComponent(routePath));
     const file = path.join(__dirname, 'public', p);
     if (!file.startsWith(path.join(__dirname, 'public'))) { res.writeHead(403); return res.end(); }
     fs.readFile(file, (err, data) => {

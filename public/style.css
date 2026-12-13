@@ -975,6 +975,7 @@ code {
 .f-col a, .f-col span { font-size: 13px; color: var(--mut); text-decoration: none; }
 .f-col a:hover { color: var(--amber); }
 
+.compact-footer { margin-top: auto; }
 .footer-bottom {
   max-width: var(--maxw);
   margin: 0 auto;
