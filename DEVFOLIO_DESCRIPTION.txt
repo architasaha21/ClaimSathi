@@ -1,0 +1,68 @@
+=====================================================================
+PROJECT NAME
+ClaimSathi
+
+TAGLINE (one line)
+Say it, we file it: a voice agent that takes a complete motor insurance claim at the roadside, in your language, with no typing.
+
+TRACK
+Gnani AI Track - PS2: Insurance, Voice claim intake after a road accident
+
+=====================================================================
+THE PROBLEM IT SOLVES
+After even a minor accident, a policyholder has to file a claim with a policy number, vehicle number, time, place, damage and third-party details, usually by typing on a phone next to loud traffic. Details go missing, numbers get mistyped, and the claim stalls for weeks. Worse, in the stress of the moment, the first question that matters (is anyone hurt?) can get lost in a form.
+
+=====================================================================
+WHAT IT DOES
+ClaimSathi lets a policyholder hold one button and just talk, in any language Gnani supports with English code-mix. For example: "signal pe peeche se car ne maara, bike ka mudguard toot gaya, around 9:40".
+
+* Voice-first intake: captures policy number, vehicle number, date and time, location, damaged parts, third party and injuries.
+* Smart follow-ups: asks one short question per missing field instead of a long form.
+* Read-back and voice corrections: reads the whole claim back with every ID spoken character by character, and fixes a field when you say "nahi, MX nahi, MK".
+* Exact IDs: spoken letters and digits ("K A zero five M X double four...") become a validated Indian registration (KA 05 MX 4321). Invalid numbers are rejected and re-asked instead of being saved wrong.
+* Injury comes first: if anyone is hurt, the agent tells the caller to call 112 first, pauses the claim, and the screen switches to an emergency view with a one-tap call button. Detection uses the LLM plus a negation-aware multilingual keyword safety net, so "koi ghayal nahi" does not false-alarm but "chot lagi hai" always triggers.
+* No false promises: the agent never talks about approval, amount or fault. A server-side guard strips any such sentence.
+* Live claim card: a number plate and a 7-field checklist fill in as you speak, ending with a claim reference.
+* Built-in noise test: one tap plays traffic noise so you can test accuracy the way judges will.
+
+=====================================================================
+HOW WE BUILT IT
+Browser captures push-to-talk audio with the Web Audio API and encodes 16 kHz mono WAV (or streams raw 16 kHz PCM over WebSocket). A zero-dependency Node server keeps the Gnani API key server-side and orchestrates:
+1. Gnani Prisma v3.0 (STT): automatic language detection, code-mix, keyterms and topic hints tuned for vehicle and policy vocabulary (REST + realtime WebSocket relay).
+2. Gnani Evon v3.5 (LLM): pass one extracts structured JSON updates from the transcript; pass two writes the short spoken reply in the caller's language.
+3. Gnani Timbre v3.0 (TTS): speaks replies, with IDs expanded into spelled-out characters so numbers are never mispronounced.
+The conversation state machine (ask / invalid / emergency / read-back / done) lives in deterministic code, not in the prompt. The LLM only extracts and phrases; code decides what happens next. That is what makes field accuracy and injury handling dependable.
+Built on the Gnani API Platform only. Agent Builder is not used.
+
+=====================================================================
+CHALLENGES WE RAN INTO
+* Spoken IDs under noise: letters and digits get confused (MX vs MK, double and triple digits). We combine Prisma context hints, a digit-normalisation pass, strict format validation and a read-back loop so a single misheard character is caught by the user, not saved.
+* Safe injury detection across languages: a plain keyword match fires on "nobody is hurt". We built a negation-aware net and made the LLM and the net independent, with either one enough to trigger the 112 flow, because a missed injury is the costly error.
+* LLMs love to be reassuring ("your claim will be approved"). Prompt rules were not enough, so we added a server-side sentence filter.
+* Numbers in TTS: raw IDs get mispronounced, so replies are post-processed to spell every character.
+* Protecting the API key while keeping the demo public: server-side proxying, per-IP daily limits, input size caps.
+
+=====================================================================
+WHAT WE LEARNED
+Put the logic in code and use the model for language. Voice agents become reliable when the model never decides the workflow.
+
+=====================================================================
+ACCOMPLISHMENTS
+* End-to-end voice loop on Prisma + Evon + Timbre.
+* Automated tests (ID normalisation, spoken digits, injury safety net, promise guard, WebSocket framing, full claim flow including corrections and invalid IDs).
+* Works on a low-end phone browser: no framework, no build step, no dependencies.
+
+=====================================================================
+WHAT'S NEXT
+* Expand regional spoken-reply fallback templates beyond English and Hindi.
+* Photo upload of damage and automatic location capture.
+* Voice cloning of the insurer's own agent voice for brand trust.
+* Hand-off of the finished claim JSON to an insurer's claims system.
+
+=====================================================================
+BUILT WITH (tags)
+Gnani AI, Prisma v3.0, Evon v3.5, Timbre v3.0, Node.js, JavaScript, Web Audio API, WebSockets, HTML, CSS, REST API, Docker
+
+DATA NOTE
+Synthetic policies and vehicles only. No real registration numbers or personal data.
+=====================================================================
