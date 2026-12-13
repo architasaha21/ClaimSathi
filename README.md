@@ -58,9 +58,12 @@ claimsathi/
 ├── lib.js                     # Pure helpers: vehicle/policy normalization, spoken digits, injury net, promise guard
 ├── ws.js                      # Zero-dependency RFC 6455 WebSocket server/client for Prisma streaming
 ├── public/
-│   ├── index.html             # 3-tab app shell (Voice Intake, How It Works, Safety & Gnani) + Studio modal
-│   ├── style.css              # Dark telemetry UI, HSRP plate, waveform, animations, responsive mobile layout
-│   └── app.js                 # Web Audio capture, WAV encoder, WS streaming fallback, waveform & UI state
+│   ├── index.html             # Multi-scroll product homepage with Three.js 3D acoustic mesh & zoom reveals
+│   ├── home.css               # Homepage editorial layout, scroll-zoom animations, and responsive grid
+│   ├── home.js                # Three.js WebGL visual (with 2D fallback), scroll spy, and 3D tilt card
+│   ├── app.html               # Dedicated distraction-free voice claim workbench (/app)
+│   ├── style.css              # Workbench UI, HSRP plate, waveform, emergency view, Studio modal
+│   └── app.js                 # Web Audio capture, WAV encoder, WS streaming fallback, and UI state
 ├── test/
 │   ├── lib.test.js            # Unit tests for IDs, spoken digits, injury net, promise guard, WS framing
 │   └── flow.test.js           # End-to-end flow tests against a local mock Gnani server
