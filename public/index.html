@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#06080e">
+<title>ClaimSathi · Roadside Voice Claim Intake powered by Gnani AI</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='10' fill='%23ffb020'/%3E%3Ctext x='18' y='24' text-anchor='middle' font-family='system-ui,sans-serif' font-weight='900' font-size='16' fill='%2306080e'%3ECS%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="bg-ambient" aria-hidden="true">
+  <span class="orb orb-1"></span>
+  <span class="orb orb-2"></span>
+  <span class="orb orb-3"></span>
+  <div class="bg-grid"></div>
+</div>
+
+<!-- Sticky Glass Navbar with Animated Sliding Tabs & Realistic CS Emblem -->
+<header class="navbar">
+  <div class="nav-inner">
+    <a class="brand" href="#intake" data-tab-link="intake">
+      <span class="logo cs-logo" aria-hidden="true">
+        <svg viewBox="0 0 40 40" width="38" height="38" fill="none">
+          <defs>
+            <linearGradient id="csBg" x1="4" y1="2" x2="36" y2="38" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#ffe08a"/>
+              <stop offset="50%" stop-color="#ffb020"/>
+              <stop offset="100%" stop-color="#d97706"/>
+            </linearGradient>
+            <linearGradient id="csBevel" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#ffffff" stop-opacity="0.65"/>
+              <stop offset="100%" stop-color="#78350f" stop-opacity="0.4"/>
+            </linearGradient>
+          </defs>
+          <rect x="2" y="2" width="36" height="36" rx="11" fill="url(#csBg)" stroke="url(#csBevel)" stroke-width="1.4"/>
+          <rect x="4.5" y="4.5" width="31" height="31" rx="8.5" fill="#0b0f18" fill-opacity="0.9"/>
+          <!-- Interlocked geometric CS monogram -->
+          <path d="M18.6 14.5C17.4 13.2 15.6 12.6 13.8 12.9C10.9 13.4 9.2 16.1 9.2 20C9.2 23.9 11 26.7 13.9 27.1C15.7 27.4 17.5 26.8 18.6 25.4" stroke="#f8fafc" stroke-width="2.7" stroke-linecap="round"/>
+          <path d="M29.8 15.2C29.1 13.6 27.3 12.8 25.2 12.8C22.7 12.8 21.1 14.1 21.1 15.9C21.1 18.1 23.2 18.9 25.6 19.6C28.2 20.3 30.2 21.2 30.2 23.8C30.2 26 28.2 27.3 25.3 27.3C23 27.3 21.2 26.3 20.4 24.6" stroke="url(#csBg)" stroke-width="2.7" stroke-linecap="round"/>
+          <!-- Subtle live voice indicator dot -->
+          <circle cx="31.5" cy="8.5" r="2.1" fill="#2fe09a"/>
+        </svg>
+      </span>
+      <div>
+        <div class="brand-row">
+          <b>ClaimSathi</b>
+          <span class="badge-track">PS2 · Voice Intake</span>
+        </div>
+        <small>Say it. We file it.</small>
+      </div>
+    </a>
+
+    <nav class="nav-tabs" id="navTabs" role="tablist" aria-label="Primary sections">
+      <span class="tab-glider" id="tabGlider" aria-hidden="true"></span>
+      <button class="nav-tab active" role="tab" aria-selected="true" data-tab="intake" type="button">
+        <span class="tab-dot"></span>Voice Intake
+      </button>
+      <button class="nav-tab" role="tab" aria-selected="false" data-tab="workflow" type="button">
+        How It Works
+      </button>
+      <button class="nav-tab" role="tab" aria-selected="false" data-tab="safety" type="button">
+        Safety &amp; Gnani
+      </button>
+    </nav>
+
+    <div class="nav-actions">
+      <button id="gnaniBtn" class="pill-btn" type="button" title="Configure & test Gnani AI integration">
+        <span class="dot" id="gnaniDot"></span>
+        <span id="gnaniLabel">Gnani AI</span>
+        <svg viewBox="0 0 20 20" width="14" height="14" fill="currentColor" opacity="0.65"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+      </button>
+
+      <button id="noiseBtn" class="ghost" type="button" title="Play synthetic traffic noise to test accuracy">
+        <span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span id="noiseTxt">Traffic Noise: Off</span>
+      </button>
+
+      <span id="pill" class="pill" data-s="idle">
+        <i></i>
+        <em>Ready</em>
+      </span>
+    </div>
+  </div>
+</header>
+
+<div class="page-shell">
+  <!-- Setup / Preview Banners -->
+  <div id="banner" class="banner" hidden>
+    <div class="banner-body">
+      <span class="banner-ico" aria-hidden="true">⚡</span>
+      <div>
+        <b>Gnani AI key not connected yet.</b>
+        <span>Add <code>GNANI_API_KEY</code> from <code>app.gnani.ai/voice</code> to enable live Prisma STT, Evon LLM, and Timbre TTS — or explore the UI offline right now.</span>
+      </div>
+    </div>
+    <div class="banner-actions">
+      <button id="bannerConnect" class="btn-amber" type="button">Connect Gnani AI</button>
+      <button id="bannerPreview" class="ghost" type="button">Try UI Preview</button>
+    </div>
+  </div>
+
+  <div id="previewBar" class="preview-bar" hidden>
+    <span>🧪 <b>Offline UI Preview Mode</b> — running local simulated extraction (no Gnani API calls).</span>
+    <button id="exitPreviewBtn" class="ghost" type="button">Connect Real Gnani AI</button>
+  </div>
+
+  <!-- TAB 1: HOME / VOICE INTAKE -->
+  <div class="tab-panel active" data-panel="intake">
+    <section class="hero">
+      <div class="hero-left">
+        <div class="hero-kicker">
+          <span class="live-tag"><i class="ping-dot"></i> Roadside Voice Agent</span>
+          <span class="hero-sep">·</span>
+          <span>10+ Indian Languages &amp; Hinglish</span>
+        </div>
+        <h1>Roadside claims by voice. <span class="grad-text">Exact IDs. Zero typing.</span></h1>
+        <p class="hero-sub">Speak naturally over traffic noise. ClaimSathi validates Indian vehicle plates &amp; policy IDs, escalates 112 injuries first, and reads every field back character by character.</p>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-pill"><b>Exact IDs</b><span>HSRP &amp; Bharat Series</span></div>
+        <div class="stat-pill"><b>112 First</b><span>Injury Priority Pause</span></div>
+        <div class="stat-pill"><b>Zero Promises</b><span>Strict Policy Guard</span></div>
+      </div>
+    </section>
+
+    <main id="workbench" class="grid">
+      <aside class="claim" id="claim">
+        <div class="stepper" id="stepper" aria-label="Claim progress stages">
+          <div class="step active" data-step="collect"><span>1</span>Intake</div>
+          <div class="step-line"></div>
+          <div class="step" data-step="confirm"><span>2</span>Read-back</div>
+          <div class="step-line"></div>
+          <div class="step" data-step="done"><span>3</span>Filed</div>
+        </div>
+
+        <div class="plate-card">
+          <div class="plate-head">
+            <span class="plate-cap">Vehicle Registration</span>
+            <div class="plate-badges">
+              <span class="state-tag" id="stateTag" hidden></span>
+              <div class="ref" id="ref">DRAFT</div>
+            </div>
+          </div>
+          <div class="plate-wrap">
+            <div class="plate" id="plate">
+              <span class="ind" aria-hidden="true">
+                <span class="chakra"></span>
+                <b>IND</b>
+              </span>
+              <span class="num" id="plateNum">KA 00 XX 0000</span>
+              <span class="rivet r-l" aria-hidden="true"></span>
+              <span class="rivet r-r" aria-hidden="true"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="prog-card">
+          <div class="prog-top">
+            <span id="progTxt">0 / 7 fields captured</span>
+            <span id="progPct" class="mono-pct">0%</span>
+          </div>
+          <div class="segs" id="segs" aria-hidden="true">
+            <i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+          </div>
+        </div>
+
+        <ul class="fields" id="fields"></ul>
+
+        <div class="actions">
+          <button id="copyBtn" class="ghost" type="button" disabled>Copy JSON</button>
+          <button id="dlBtn" class="ghost" type="button" disabled>Download</button>
+          <button id="resetBtn" class="ghost" type="button">New claim</button>
+        </div>
+        <p class="fine">Synthetic demo data only · Strict server validation · No promises on approval, amount or fault</p>
+      </aside>
+
+      <section class="talk">
+        <div id="emergency" class="emergency" hidden>
+          <div class="hz"></div>
+          <div class="em-top">
+            <span class="sos-badge">SOS · PRIORITY 1</span>
+            <span class="em-loc" id="emLoc" hidden></span>
+          </div>
+          <h2>Call 112 right now</h2>
+          <p>Someone may be hurt. Your claim is <b>safely paused</b> — emergency medical help comes first.</p>
+          <div class="erow">
+            <a class="call" href="tel:112">📞 Call 112 Emergency</a>
+            <button id="resumeBtn" class="ghost em-resume" type="button">Help is arranged · Resume claim</button>
+          </div>
+        </div>
+
+        <div id="chat" class="chat" aria-live="polite"></div>
+
+        <div class="chips-wrap">
+          <span class="chips-lbl">Quick test phrases (click to simulate a turn):</span>
+          <div class="chips" id="chips"></div>
+        </div>
+
+        <div class="dock">
+          <div class="wave-row">
+            <canvas id="wave" width="480" height="36" aria-hidden="true"></canvas>
+            <button id="modeBtn" class="mode-pill" type="button" title="Switch between Hold-to-Talk and Tap-to-Talk">Mode: Hold</button>
+          </div>
+          <div class="controls-row">
+            <form id="typed" autocomplete="off">
+              <input id="typedIn" placeholder="Speak or type here (any language / Hinglish)…" aria-label="Type a message">
+              <button class="send" type="submit" aria-label="Send message">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M3.4 20.4l17.45-7.48a1 1 0 000-1.84L3.4 3.6a.993.993 0 00-1.39.91L2 9.12c0 .5.37.93.87.99L17 12 2.87 13.88c-.5.07-.87.5-.87 1l.01 4.61c0 .71.73 1.2 1.39.91z"/></svg>
+              </button>
+            </form>
+            <div class="micwrap">
+              <button id="mic" class="mic" type="button" aria-label="Hold to talk">
+                <span class="r r1"></span>
+                <span class="r r2"></span>
+                <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                  <rect x="9" y="3" width="6" height="12" rx="3" fill="currentColor"/>
+                  <path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>
+                </svg>
+              </button>
+              <span class="hint" id="hint">Hold or Space</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- TAB 2: HOW IT WORKS -->
+  <div class="tab-panel" data-panel="workflow" hidden>
+    <section class="panel-hero">
+      <span class="sec-tag">01 · VOICE PIPELINE ARCHITECTURE</span>
+      <h2>Built for roadside chaos, engineered for deterministic accuracy</h2>
+      <p>The LLM never controls the workflow. Deterministic Node.js code governs every validation, injury escalation, and confirmation state.</p>
+    </section>
+
+    <div class="pipeline-grid">
+      <article class="pipe-card">
+        <div class="pipe-num">01</div>
+        <div class="pipe-badge">Prisma v3.0 · STT</div>
+        <h3>Listen Over Traffic Noise</h3>
+        <p>Captures 16 kHz mono audio with browser noise suppression, auto-detects code-mixed Indian languages (<code>indic-auto</code>), and boosts motor-claim keyterms &amp; state codes.</p>
+      </article>
+
+      <article class="pipe-card">
+        <div class="pipe-num">02</div>
+        <div class="pipe-badge">Evon v3.5 · Code State Machine</div>
+        <h3>Extract, Validate &amp; Patch</h3>
+        <p>Spoken digits (<code>"K A zero five double four"</code>) are normalized and strictly validated against Indian HSRP &amp; Bharat series patterns. Invalid IDs are rejected and re-asked.</p>
+      </article>
+
+      <article class="pipe-card">
+        <div class="pipe-num">03</div>
+        <div class="pipe-badge">Timbre v3.0 · TTS</div>
+        <h3>Spell Back &amp; File Safely</h3>
+        <p>Reads back every ID character by character (<code>"K A, zero five, M X..."</code>), handles spoken corrections like <code>"nahi, MX nahi, MK"</code>, and generates a claim ID.</p>
+      </article>
+    </div>
+
+    <div class="flow-strip">
+      <div class="flow-node"><b>Caller Speaks</b><span>Push-to-talk / WS Stream</span></div>
+      <span class="flow-arr">→</span>
+      <div class="flow-node"><b>Prisma v3.0</b><span>Code-mix Transcription</span></div>
+      <span class="flow-arr">→</span>
+      <div class="flow-node"><b>State Machine</b><span>ID + Injury Check</span></div>
+      <span class="flow-arr">→</span>
+      <div class="flow-node"><b>Evon + Timbre</b><span>Spoken Reply</span></div>
+    </div>
+
+    <div class="panel-cta">
+      <button class="btn-amber" type="button" data-tab-link="intake">← Back to Live Voice Intake</button>
+    </div>
+  </div>
+
+  <!-- TAB 3: SAFETY & GNANI STACK -->
+  <div class="tab-panel" data-panel="safety" hidden>
+    <section class="panel-hero">
+      <span class="sec-tag">02 · SAFETY, GUARDRAILS &amp; GNANI AI PLATFORM</span>
+      <h2>Every failure mode covered by code + model layers</h2>
+      <p>100% Native Gnani API Stack — no Agent Builder. API keys remain server-side in <code>.env</code> with per-IP daily rate limiting.</p>
+    </section>
+
+    <div class="bento-grid">
+      <article class="bento-card bento-danger">
+        <div class="bento-ico">🚨</div>
+        <h3>Injury-First 112 Escalation</h3>
+        <p>Double-layered detection combines Evon LLM extraction with a negation-aware multilingual regex safety net. <i>"Chot lagi hai"</i> pauses the claim immediately for 112; <i>"koi ghayal nahi"</i> never false-alarms.</p>
+      </article>
+
+      <article class="bento-card">
+        <div class="bento-ico">🪪</div>
+        <h3>Strict Indian ID Normalization</h3>
+        <p>Converts spoken letters, Hindi numerals, and double/triple digits into canonical plates (<code>KA 05 MX 4321</code>, <code>22 BH 1234 AA</code>) and alphanumeric policy numbers.</p>
+      </article>
+
+      <article class="bento-card">
+        <div class="bento-ico">🛡️</div>
+        <h3>Zero-Promise Server Filter</h3>
+        <p>System prompts forbid promising claim approval, payout amounts, or fault attribution — and a server-side regex filter strips any violating sentence before speech synthesis.</p>
+      </article>
+
+      <article class="bento-card">
+        <div class="bento-ico">🚦</div>
+        <h3>Built-in Traffic Noise &amp; A/B Lab</h3>
+        <p>Simulate roadside traffic noise directly from the header, toggle Prisma context hints live, and switch between 13 Timbre v3.0 neural voices without restarting.</p>
+      </article>
+    </div>
+
+    <div class="stack-banner">
+      <div>
+        <span class="sec-tag">GNANI AI PLATFORM</span>
+        <h3>Prisma v3.0 · Evon v3.5 · Timbre v3.0</h3>
+        <p>Test live latency, switch voices, or toggle WebSocket streaming inside the Gnani Integration Studio.</p>
+      </div>
+      <div class="stack-pills">
+        <div class="stack-item"><b>Prisma v3.0</b><span>/stt/v3 &amp; WS Stream</span></div>
+        <div class="stack-item"><b>Evon v3.5</b><span>/v1/chat/completions</span></div>
+        <div class="stack-item"><b>Timbre v3.0</b><span>/api/v1/tts/inference</span></div>
+      </div>
+      <button id="openStudioFromStack" class="btn-amber" type="button">Open Gnani Integration Studio</button>
+    </div>
+  </div>
+</div>
+
+<!-- Full Website Footer -->
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="brand-row">
+        <span class="cs-logo-sm" aria-hidden="true">
+          <svg viewBox="0 0 40 40" width="28" height="28" fill="none">
+            <rect x="2" y="2" width="36" height="36" rx="10" fill="#ffb020"/>
+            <rect x="4.5" y="4.5" width="31" height="31" rx="8" fill="#0b0f18"/>
+            <path d="M18.6 14.5C17.4 13.2 15.6 12.6 13.8 12.9C10.9 13.4 9.2 16.1 9.2 20C9.2 23.9 11 26.7 13.9 27.1C15.7 27.4 17.5 26.8 18.6 25.4" stroke="#f8fafc" stroke-width="2.8" stroke-linecap="round"/>
+            <path d="M29.8 15.2C29.1 13.6 27.3 12.8 25.2 12.8C22.7 12.8 21.1 14.1 21.1 15.9C21.1 18.1 23.2 18.9 25.6 19.6C28.2 20.3 30.2 21.2 30.2 23.8C30.2 26 28.2 27.3 25.3 27.3C23 27.3 21.2 26.3 20.4 24.6" stroke="#ffb020" stroke-width="2.8" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <b>ClaimSathi</b>
+        <span class="hack-badge">Built for HackOdisha</span>
+      </div>
+      <p>Voice-first roadside motor insurance claim intake built for HackOdisha 6.0 · Gnani AI Track (PS2).</p>
+    </div>
+
+    <div class="footer-cols">
+      <div class="f-col">
+        <h4>Navigation</h4>
+        <a href="#intake" data-tab-link="intake">Voice Intake</a>
+        <a href="#workflow" data-tab-link="workflow">How It Works</a>
+        <a href="#safety" data-tab-link="safety">Safety &amp; Gnani</a>
+      </div>
+      <div class="f-col">
+        <h4>Gnani Stack</h4>
+        <span>Prisma v3.0 (STT)</span>
+        <span>Evon v3.5 (LLM)</span>
+        <span>Timbre v3.0 (TTS)</span>
+      </div>
+      <div class="f-col">
+        <h4>Compliance</h4>
+        <span>Synthetic Demo Data Only</span>
+        <span>Zero Approval Promises</span>
+        <span>Server-Side API Key</span>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>Built for <b>HackOdisha 6.0</b> · ClaimSathi (PS2 Voice Claim Intake)</span>
+    <span><a href="https://app.gnani.ai/voice" target="_blank" rel="noopener">Powered by Gnani AI ↗</a></span>
+  </div>
+</footer>
+
+<!-- Gnani AI Integration Modal -->
+<div id="gnaniModal" class="modal-backdrop" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="gnaniTitle">
+    <div class="modal-head">
+      <div>
+        <h3 id="gnaniTitle">Gnani AI Integration Studio</h3>
+        <p>Configure Prisma v3.0, Evon v3.5 &amp; Timbre v3.0 on <code>api.vachana.ai</code></p>
+      </div>
+      <button id="closeModal" class="icon-btn" type="button" aria-label="Close">✕</button>
+    </div>
+
+    <div class="modal-body">
+      <div class="m-card">
+        <div class="m-card-head">
+          <span>1. API Key &amp; Server Connection</span>
+          <span id="keyBadge" class="tag">Checking…</span>
+        </div>
+        <p class="m-help">Get a single API key for Prisma, Evon, and Timbre at <a href="https://app.gnani.ai/voice" target="_blank" rel="noopener">app.gnani.ai/voice</a>. Your key stays server-side in <code>.env</code>.</p>
+        <div id="localKeyBox" class="key-row" hidden>
+          <input id="apiKeyInput" type="password" placeholder="Paste GNANI_API_KEY here…" autocomplete="off">
+          <button id="saveKeyBtn" class="btn-amber" type="button">Save to .env</button>
+        </div>
+        <div class="test-row">
+          <button id="testConnBtn" class="ghost" type="button">⚡ Test Live Gnani Connection</button>
+          <span id="testResult" class="test-res"></span>
+        </div>
+      </div>
+
+      <div class="m-card">
+        <div class="m-card-head">
+          <span>2. Voice &amp; Accuracy Controls (Live)</span>
+          <span class="tag ok">No restart needed</span>
+        </div>
+        <div class="ctrl-grid">
+          <label class="field-lbl">
+            <span>Timbre v3.0 Voice</span>
+            <div class="voice-pick">
+              <select id="voiceSel"></select>
+              <button id="previewVoiceBtn" class="ghost" type="button">▶ Test</button>
+            </div>
+          </label>
+          <label class="field-lbl">
+            <span>Prisma v3.0 Context Hints</span>
+            <button id="ctxToggleBtn" class="ghost toggle-btn" type="button">Context: ON (keyterms + topic)</button>
+          </label>
+        </div>
+        <label class="field-lbl" style="margin-top:10px">
+          <span>Prisma STT Transport</span>
+          <div class="seg-choice" id="sttModeGroup">
+            <button type="button" data-stt="rest" class="active">REST Push-to-Talk (Stable)</button>
+            <button type="button" data-stt="ws">Realtime WebSocket Stream (Beta)</button>
+          </div>
+          <small class="m-note">WebSocket relays raw 16 kHz PCM via <code>/api/stt/stream</code> → <code>wss://api.vachana.ai/stt/v3/stream</code> and falls back to REST automatically if needed.</small>
+        </label>
+      </div>
+
+      <div class="m-card">
+        <div class="m-card-head">
+          <span>3. Models Wired</span>
+        </div>
+        <div class="models-grid">
+          <div class="model-box"><b>Prisma v3.0</b><small>indic-auto · transcribe</small><span>STT + code-mix</span></div>
+          <div class="model-box"><b>Evon v3.5</b><small>JSON extract + reply</small><span>Low-latency LLM</span></div>
+          <div class="model-box"><b>Timbre v3.0</b><small>24 kHz linear PCM WAV</small><span>Indian neural TTS</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>
