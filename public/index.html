@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#06080e">
-<title>ClaimSathi · Roadside Voice Claim Intake powered by Gnani AI</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='10' fill='%23ffb020'/%3E%3Ctext x='18' y='24' text-anchor='middle' font-family='system-ui,sans-serif' font-weight='900' font-size='16' fill='%2306080e'%3ECS%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#080b12">
+<title>ClaimSathi · Roadside Voice Claim Intake</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='9' fill='%23ffb020'/%3E%3Ctext x='18' y='24' text-anchor='middle' font-family='system-ui,sans-serif' font-weight='900' font-size='16' fill='%23080b12'%3ECS%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
@@ -14,246 +14,217 @@
 <body>
 <div id="scrollBar" class="scroll-bar" aria-hidden="true"></div>
 
-<div class="bg-ambient" aria-hidden="true">
-  <span class="orb orb-1"></span>
-  <span class="orb orb-2"></span>
-  <span class="orb orb-3"></span>
-  <div class="bg-grid"></div>
-</div>
-
-<!-- Sticky Glass Website Navbar -->
+<!-- Clean Flat Navbar -->
 <header class="navbar">
   <div class="nav-inner">
     <a class="brand" href="#hero">
       <span class="cs-logo" aria-hidden="true">
-        <svg viewBox="0 0 40 40" width="38" height="38" fill="none">
-          <defs>
-            <linearGradient id="csBg" x1="4" y1="2" x2="36" y2="38" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#ffe08a"/>
-              <stop offset="50%" stop-color="#ffb020"/>
-              <stop offset="100%" stop-color="#d97706"/>
-            </linearGradient>
-            <linearGradient id="csBevel" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#ffffff" stop-opacity="0.65"/>
-              <stop offset="100%" stop-color="#78350f" stop-opacity="0.4"/>
-            </linearGradient>
-          </defs>
-          <rect x="2" y="2" width="36" height="36" rx="11" fill="url(#csBg)" stroke="url(#csBevel)" stroke-width="1.4"/>
-          <rect x="4.5" y="4.5" width="31" height="31" rx="8.5" fill="#0b0f18" fill-opacity="0.9"/>
-          <path d="M18.6 14.5C17.4 13.2 15.6 12.6 13.8 12.9C10.9 13.4 9.2 16.1 9.2 20C9.2 23.9 11 26.7 13.9 27.1C15.7 27.4 17.5 26.8 18.6 25.4" stroke="#f8fafc" stroke-width="2.7" stroke-linecap="round"/>
-          <path d="M29.8 15.2C29.1 13.6 27.3 12.8 25.2 12.8C22.7 12.8 21.1 14.1 21.1 15.9C21.1 18.1 23.2 18.9 25.6 19.6C28.2 20.3 30.2 21.2 30.2 23.8C30.2 26 28.2 27.3 25.3 27.3C23 27.3 21.2 26.3 20.4 24.6" stroke="url(#csBg)" stroke-width="2.7" stroke-linecap="round"/>
-          <circle cx="31.5" cy="8.5" r="2.1" fill="#2fe09a"/>
+        <svg viewBox="0 0 40 40" width="32" height="32" fill="none">
+          <rect x="1.5" y="1.5" width="37" height="37" rx="9" fill="#0f1522" stroke="#2c374e" stroke-width="1.5"/>
+          <path d="M18.4 14.5C17.2 13.2 15.5 12.7 13.8 13C11 13.5 9.4 16.1 9.4 20C9.4 23.9 11.1 26.5 13.9 27C15.6 27.3 17.3 26.7 18.4 25.4" stroke="#f8fafc" stroke-width="2.6" stroke-linecap="round"/>
+          <path d="M29.6 15.2C28.9 13.7 27.2 12.9 25.2 12.9C22.8 12.9 21.2 14.2 21.2 15.9C21.2 18 23.2 18.8 25.5 19.5C28.1 20.2 30 21.1 30 23.7C30 25.9 28.1 27.1 25.3 27.1C23.1 27.1 21.3 26.2 20.5 24.5" stroke="#ffb020" stroke-width="2.6" stroke-linecap="round"/>
         </svg>
       </span>
-      <div>
-        <div class="brand-row">
-          <b>ClaimSathi</b>
-          <span class="badge-track">PS2 · Voice AI</span>
-        </div>
-        <small>Say it. We file it.</small>
-      </div>
+      <b>ClaimSathi</b>
     </a>
 
     <nav class="nav-links" id="navLinks" aria-label="Sections">
-      <a href="#crisis" class="active">Why ClaimSathi</a>
+      <a href="#crisis">Why ClaimSathi</a>
       <a href="#features">Capabilities</a>
-      <a href="#walkthrough">60s Flow</a>
+      <a href="#walkthrough">Workflow</a>
       <a href="#safety">112 Safety</a>
-      <a href="#architecture">Gnani Stack</a>
+      <a href="#architecture">Architecture</a>
     </nav>
 
     <div class="nav-actions">
       <span class="status-chip" id="gnaniChip">
         <i class="dot" id="gnaniDot"></i>
-        <span id="gnaniText">Checking Gnani…</span>
+        <span id="gnaniText">Gnani AI</span>
       </span>
-      <a href="/app" class="btn-amber nav-cta">Open Workbench →</a>
+      <a href="/app" class="btn-amber">Open Workbench</a>
     </div>
   </div>
 </header>
 
 <main>
-  <!-- SCROLL 1: HERO + THREE.JS 3D ACOUSTIC CANVAS -->
+  <!-- SCROLL 1: DECLUTTERED CENTERED HERO (Crunchbase-inspired structure, ClaimSathi colors) -->
   <section id="hero" class="hero-section">
-    <canvas id="hero3d" class="hero-3d" aria-hidden="true"></canvas>
-    <div class="container hero-grid">
-      <div class="hero-copy">
-        <div class="kicker">
-          <span class="live-pill"><i class="ping-dot"></i> Built on Gnani AI Platform</span>
-          <span>Zero Login · Instant Roadside Intake</span>
-        </div>
-        <h1>
-          One button. Any Indian language.
-          <span class="grad-text">Complete accident claims at the roadside.</span>
-        </h1>
-        <p class="lead">
-          After a road accident, nobody should have to squint at a phone and type policy numbers beside honking traffic.
-          <strong>ClaimSathi</strong> listens over noise, validates exact Indian vehicle plates &amp; policy IDs, prioritizes <strong>112 injury safety</strong> first, reads every character back, and files a structured claim.
-        </p>
+    <div class="container hero-center">
+      <p class="hero-eyebrow">ClaimSathi Roadside Intake</p>
+      <h1>File Motor Accident Claims Faster with Voice, Even Over Traffic</h1>
+      <p class="hero-lead">
+        Speak in any Indian language. ClaimSathi validates exact vehicle plates and policy numbers, prioritizes 112 safety, and files a complete claim with zero typing.
+      </p>
 
-        <div class="hero-cta-box">
-          <a href="/app" class="btn-amber btn-lg">
-            <span>Launch Voice Workbench</span>
-            <svg viewBox="0 0 20 20" width="18" height="18" fill="currentColor"><path fill-rule="evenodd" d="M3 10a.75.75 0 01.75-.75h10.638L10.23 5.29a.75.75 0 111.04-1.08l5.5 5.25a.75.75 0 010 1.08l-5.5 5.25a.75.75 0 11-1.04-1.08l4.158-3.96H3.75A.75.75 0 013 10z" clip-rule="evenodd"/></svg>
-          </a>
-          <a href="#crisis" class="ghost btn-lg">Explore How It Works ↓</a>
-        </div>
-
-        <div class="cta-note">
-          <span>✓ No sign-up or auth required</span>
-          <span>✓ Live Prisma + Evon + Timbre</span>
-          <span>✓ Built-in traffic noise simulator</span>
-        </div>
+      <div class="hero-cta">
+        <a href="/app" class="btn-amber btn-hero">Launch Voice Workbench</a>
       </div>
+      <p class="hero-meta">No login required · Powered by Gnani Prisma v3.0, Evon v3.5 &amp; Timbre v3.0</p>
 
-      <!-- Interactive 3D-Tilting Product Preview Card -->
-      <div class="hero-visual">
-        <div class="tilt-card" id="tiltCard">
-          <div class="tc-top">
-            <span class="tc-dot-row"><i></i><i></i><i></i></span>
-            <span class="tc-badge">LIVE CLAIM PREVIEW</span>
+      <!-- Centered Clean Product Window Mockup -->
+      <div class="app-frame" id="appFrame">
+        <div class="af-bar">
+          <div class="af-dots"><i></i><i></i><i></i></div>
+          <div class="af-url">claimsathi / app</div>
+          <div class="af-status">Gnani · Shivani</div>
+        </div>
+        <div class="af-body">
+          <div class="af-left">
+            <div class="af-label">Vehicle Registration</div>
+            <div class="af-plate">
+              <span class="af-ind">IND</span>
+              <span class="af-num">KA 05 MK 4321</span>
+              <span class="af-tag">Karnataka</span>
+            </div>
+            <div class="af-list">
+              <div><span>Anyone Hurt</span><b>No one hurt</b></div>
+              <div><span>Policy Number</span><b class="mono">POL229177</b></div>
+              <div><span>Incident Time</span><b>09:40 AM</b></div>
+              <div><span>Damaged Parts</span><b>Mudguard</b></div>
+              <div><span>Third Party</span><b class="mono">MH 12 AB 1234</b></div>
+              <div><span>Reference</span><b class="ok mono">CLM-20261213-Y9M4</b></div>
+            </div>
           </div>
-
-          <div class="tc-plate">
-            <span class="tc-ind"><b>IND</b></span>
-            <span class="tc-num">KA 05 MK 4321</span>
-            <span class="tc-state">Karnataka</span>
-          </div>
-
-          <div class="tc-quote">
-            <small>CALLER · HINGLISH</small>
-            <p>“signal pe peeche se car ne maara, bike ka mudguard toot gaya, around 9:40… nahi MX nahi, MK”</p>
-          </div>
-
-          <div class="tc-fields">
-            <div><span>Injuries</span><b class="ok">No one hurt</b></div>
-            <div><span>Policy ID</span><b class="mono">POL229177</b></div>
-            <div><span>Damaged</span><b>Mudguard</b></div>
-            <div><span>Reference</span><b class="ok mono">CLM-20261213-Y9M4</b></div>
-          </div>
-
-          <div class="tc-wave" aria-hidden="true">
-            <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+          <div class="af-right">
+            <div class="af-msg agent">
+              <small>CLAIMSATHI</small>
+              <p>The vehicle number is K A, zero five, M K, four three two one. Is everything correct?</p>
+            </div>
+            <div class="af-msg user">
+              <small>CALLER · HINGLISH</small>
+              <p>Haan, sab sahi hai.</p>
+            </div>
+            <div class="af-msg agent done">
+              <small>CLAIMSATHI · FILED</small>
+              <p>Thank you. Your claim reference is CLM-20261213-Y9M4. The insurer will review and contact you.</p>
+            </div>
           </div>
         </div>
       </div>
     </div>
-
-    <a href="#crisis" class="scroll-cue" aria-label="Scroll down">
-      <span>Scroll to explore</span>
-      <i></i>
-    </a>
   </section>
 
-  <!-- SCROLL 2: THE ROADSIDE CRISIS -->
+  <!-- SCROLL 2: THE ROADSIDE PROBLEM -->
   <section id="crisis" class="band">
     <div class="container">
-      <div class="sec-head" data-zoom>
+      <div class="sec-head centered" data-zoom>
         <span class="sec-tag">01 · THE PROBLEM</span>
-        <h2>Why roadside insurance forms fail when seconds matter</h2>
-        <p>Traditional claim intake assumes a quiet room, two free hands, and zero stress. Real accidents happen at noisy intersections.</p>
+        <h2>Roadside claim forms fail when seconds matter</h2>
+        <p>Typing 16-character policy IDs and vehicle plates next to moving traffic leads to typos, missed details, and delayed medical assistance.</p>
       </div>
 
       <div class="compare-grid">
-        <article class="cmp-card cmp-bad" data-zoom>
-          <span class="cmp-pill">WITHOUT CLAIMSATHI</span>
-          <h3>Chaotic typing &amp; costly errors</h3>
-          <ul>
-            <li>Typing 16-character policy numbers with shaking hands next to moving traffic.</li>
-            <li>One misheard or mistyped plate letter (<code>MX</code> vs <code>MK</code>) stalls verification for weeks.</li>
-            <li>Emergency medical checks get buried at step 6 of a long web form.</li>
-            <li>English-only forms exclude millions of regional-language drivers.</li>
+        <article class="clean-card" data-zoom>
+          <span class="card-kicker muted">MANUAL FORM INTAKE</span>
+          <h3>High friction, high error rate</h3>
+          <ul class="clean-list">
+            <li>Requires typing long alphanumeric IDs on a phone screen at the roadside.</li>
+            <li>A single mistyped plate letter stalls insurer verification for days.</li>
+            <li>Injury screening is often buried deep inside multi-page forms.</li>
+            <li>English-only interfaces exclude regional-language motorists.</li>
           </ul>
         </article>
 
-        <article class="cmp-card cmp-good" data-zoom>
-          <span class="cmp-pill">WITH CLAIMSATHI</span>
-          <h3>Calm, guided, one-button voice intake</h3>
-          <ul>
-            <li>Hold one button and speak naturally in Hindi, English, Hinglish, or regional languages.</li>
-            <li>Every ID is validated against Indian HSRP &amp; Bharat series rules — bad IDs are never saved.</li>
-            <li>Injuries trigger an immediate <strong>112 SOS takeover</strong> before anything else.</li>
-            <li>Character-by-character read-back catches mistakes aloud before filing.</li>
+        <article class="clean-card accent" data-zoom>
+          <span class="card-kicker amber">CLAIMSATHI VOICE INTAKE</span>
+          <h3>Calm, validated, single-button flow</h3>
+          <ul class="clean-list">
+            <li>Hold or tap one button and speak naturally in Hindi, English, or Hinglish.</li>
+            <li>Every ID is normalized and verified against Indian registration formats.</li>
+            <li>Any mention of injury immediately pauses intake for 112 emergency care.</li>
+            <li>Character-by-character read-back lets callers verify every digit aloud.</li>
           </ul>
         </article>
       </div>
 
       <div class="kpi-row">
-        <div class="kpi-card" data-zoom><b>7 Fields</b><span>Captured in calm one-question turns</span></div>
-        <div class="kpi-card" data-zoom><b>10+ Langs</b><span>Indic-auto detection + English code-mix</span></div>
-        <div class="kpi-card" data-zoom><b>112 First</b><span>Dual LLM + multilingual regex safety net</span></div>
-        <div class="kpi-card" data-zoom><b>0 Promises</b><span>Strict filter blocks approval/payout claims</span></div>
+        <div class="kpi-card" data-zoom><b>7 Fields</b><span>Structured intake one question at a time</span></div>
+        <div class="kpi-card" data-zoom><b>10+ Languages</b><span>Automatic code-mix detection</span></div>
+        <div class="kpi-card" data-zoom><b>112 Priority</b><span>Dual LLM and keyword injury net</span></div>
+        <div class="kpi-card" data-zoom><b>Zero Promises</b><span>Compliance filter blocks payout claims</span></div>
       </div>
     </div>
   </section>
 
-  <!-- SCROLL 3: CAPABILITIES ZOOM DECK -->
+  <!-- SCROLL 3: CAPABILITIES -->
   <section id="features" class="band">
     <div class="container">
-      <div class="sec-head" data-zoom>
-        <span class="sec-tag">02 · CORE CAPABILITIES</span>
-        <h2>Designed specifically for PS2 accuracy &amp; scoring</h2>
-        <p>Every interaction is backed by deterministic server-side normalization and validation.</p>
+      <div class="sec-head centered" data-zoom>
+        <span class="sec-tag">02 · CAPABILITIES</span>
+        <h2>Built for exact IDs, corrections, and compliance</h2>
+        <p>Deterministic server-side logic governs validation and state transitions while Gnani models handle multilingual speech and phrasing.</p>
       </div>
 
       <div class="feat-grid">
         <article class="feat-card" data-zoom>
-          <div class="f-ico">🎙️</div>
-          <h3>Multilingual Code-Mix Voice</h3>
-          <p>Understands natural roadside Hinglish like <i>"signal pe peeche se car ne maara"</i> using Gnani Prisma v3.0 with motor-claim keyterm boosting.</p>
+          <div class="f-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
+          </div>
+          <h3>Multilingual Code-Mix STT</h3>
+          <p>Transcribes roadside Hinglish and Indian languages using Gnani Prisma v3.0 with motor-insurance keyterm hints.</p>
         </article>
 
         <article class="feat-card" data-zoom>
-          <div class="f-ico">🔢</div>
-          <h3>Spoken Digit &amp; Letter Collapsing</h3>
-          <p>Turns <i>"K A zero five M X double four"</i> or Devanagari numerals (<code>४३२१</code>) into clean tokens before LLM extraction.</p>
+          <div class="f-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h10M4 17h13"/></svg>
+          </div>
+          <h3>Spoken Digit Normalization</h3>
+          <p>Converts spoken patterns like "double four", "triple five", and Devanagari numerals into clean character sequences.</p>
         </article>
 
         <article class="feat-card" data-zoom>
-          <div class="f-ico">🪪</div>
-          <h3>Strict Indian Plate Validation</h3>
-          <p>Validates standard HSRP (<code>KA 05 MX 4321</code>) and Bharat Series (<code>22 BH 1234 AA</code>). Partial or malformed plates are rejected and re-asked.</p>
+          <div class="f-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 12h10"/></svg>
+          </div>
+          <h3>Indian Plate Validation</h3>
+          <p>Enforces standard HSRP and Bharat Series patterns. Malformed or partial plates are rejected and re-asked immediately.</p>
         </article>
 
         <article class="feat-card" data-zoom>
-          <div class="f-ico">🔊</div>
-          <h3>Character-by-Character Read-Back</h3>
-          <p>Timbre v3.0 never slurs IDs. Replies are formatted via <code>speechify()</code> so plates are read aloud as <i>"K A, zero five, M K, four three two one"</i>.</p>
+          <div class="f-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg>
+          </div>
+          <h3>Spelled-Out Read-Back</h3>
+          <p>Formats registration and policy IDs character by character before synthesis so Timbre v3.0 reads every digit clearly.</p>
         </article>
 
         <article class="feat-card" data-zoom>
-          <div class="f-ico">✏️</div>
-          <h3>Surgical Voice Corrections</h3>
-          <p>During read-back, saying <i>"nahi, MX nahi, MK"</i> patches only the vehicle number and re-reads back — never starting over or filing prematurely.</p>
+          <div class="f-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+          </div>
+          <h3>Surgical Field Corrections</h3>
+          <p>During read-back, saying "nahi, MX nahi, MK" patches only the target field and re-reads the updated claim.</p>
         </article>
 
         <article class="feat-card" data-zoom>
-          <div class="f-ico">🛡️</div>
-          <h3>Zero-Promise Compliance Guard</h3>
-          <p>Both system prompts and a deterministic server regex filter strip any sentence promising claim approval, rupee payouts, or fault.</p>
+          <div class="f-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l7 4v5c0 5-3.5 8.5-7 9-3.5-.5-7-4-7-9V7l7-4z"/><path d="M9 12l2 2 4-4"/></svg>
+          </div>
+          <h3>Zero-Promise Guardrail</h3>
+          <p>Prompt constraints plus a server-side regex filter strip any language implying approval, payout amount, or fault.</p>
         </article>
       </div>
     </div>
   </section>
 
-  <!-- SCROLL 4: 60-SECOND WALKTHROUGH TIMELINE -->
+  <!-- SCROLL 4: WORKFLOW TIMELINE -->
   <section id="walkthrough" class="band">
     <div class="container">
-      <div class="sec-head" data-zoom>
-        <span class="sec-tag">03 · ANATOMY OF A CLAIM</span>
-        <h2>Watch a complete roadside claim unfold in 4 turns</h2>
-        <p>One short, focused question at a time — never overwhelming a stressed caller.</p>
+      <div class="sec-head centered" data-zoom>
+        <span class="sec-tag">03 · 60-SECOND WORKFLOW</span>
+        <h2>From roadside report to filed reference in four turns</h2>
+        <p>Short, calm prompts guide the caller without overwhelming them.</p>
       </div>
 
       <div class="timeline">
         <div class="tl-step" data-zoom>
           <div class="tl-time">00s · Turn 1</div>
           <div class="tl-body">
-            <h3>Caller describes the crash</h3>
-            <p class="tl-say">“signal pe peeche se car ne maara, bike ka mudguard toot gaya, around 9:40”</p>
+            <h3>Initial incident description</h3>
+            <p class="tl-say">"signal pe peeche se car ne maara, bike ka mudguard toot gaya, around 9:40"</p>
             <div class="tl-meta">
-              <span class="tag-amber">Extracted: 09:40 · mudguard</span>
-              <span class="tag-blue">Agent asks: “Is anyone hurt?”</span>
+              <span>Captured: 09:40 · mudguard</span>
+              <span>Next prompt: Injury check</span>
             </div>
           </div>
         </div>
@@ -261,11 +232,11 @@
         <div class="tl-step" data-zoom>
           <div class="tl-time">15s · Turn 2</div>
           <div class="tl-body">
-            <h3>Spoken policy &amp; vehicle IDs normalized</h3>
-            <p class="tl-say">“Policy P O L two two nine one seven seven, gaadi KA zero five M X four three two one”</p>
+            <h3>Spoken policy and vehicle IDs</h3>
+            <p class="tl-say">"Policy P O L two two nine one seven seven, gaadi KA zero five M X four three two one"</p>
             <div class="tl-meta">
-              <span class="tag-amber">Normalized: POL229177 · KA 05 MX 4321</span>
-              <span class="tag-green">HSRP Plate Lights Up Live</span>
+              <span>Normalized: POL229177 · KA 05 MX 4321</span>
+              <span>HSRP plate updated</span>
             </div>
           </div>
         </div>
@@ -273,11 +244,11 @@
         <div class="tl-step" data-zoom>
           <div class="tl-time">35s · Turn 3</div>
           <div class="tl-body">
-            <h3>Read-back catches a single letter</h3>
-            <p class="tl-say">“nahi, MX nahi, MK” (after ClaimSathi reads every character aloud)</p>
+            <h3>Correction during read-back</h3>
+            <p class="tl-say">"nahi, MX nahi, MK"</p>
             <div class="tl-meta">
-              <span class="tag-amber">Patched: KA 05 MK 4321</span>
-              <span class="tag-blue">Re-reads updated claim</span>
+              <span>Patched: KA 05 MK 4321</span>
+              <span>Re-reads complete claim</span>
             </div>
           </div>
         </div>
@@ -285,11 +256,11 @@
         <div class="tl-step" data-zoom>
           <div class="tl-time">50s · Turn 4</div>
           <div class="tl-body">
-            <h3>Confirmed &amp; filed with reference</h3>
-            <p class="tl-say">“haan, sab sahi hai”</p>
+            <h3>Confirmation and claim reference</h3>
+            <p class="tl-say">"haan, sab sahi hai"</p>
             <div class="tl-meta">
-              <span class="tag-green">Filed: CLM-20261213-Y9M4</span>
-              <span class="tag-blue">JSON ready to copy/download</span>
+              <span class="ok">Filed: CLM-20261213-Y9M4</span>
+              <span>Structured JSON ready</span>
             </div>
           </div>
         </div>
@@ -297,139 +268,130 @@
     </div>
   </section>
 
-  <!-- SCROLL 5: INJURY-FIRST 112 SAFETY SPOTLIGHT -->
+  <!-- SCROLL 5: 112 SAFETY SPOTLIGHT -->
   <section id="safety" class="band">
     <div class="container">
       <div class="sos-spotlight" data-zoom>
         <div class="sos-left">
           <span class="sec-tag sos-tag">04 · INJURY-FIRST SAFETY NET</span>
-          <h2>If someone is hurt, the claim pauses. Period.</h2>
+          <h2>Any sign of injury pauses the claim immediately</h2>
           <p>
-            A missed injury is the worst possible failure. ClaimSathi runs two independent checks in parallel on every turn:
-            <strong>Evon v3.5</strong> semantic understanding plus a <strong>deterministic multilingual keyword net</strong> covering 10 Indian languages.
+            Two independent detection layers run on every turn: Evon v3.5 semantic classification plus a negation-aware multilingual keyword safety net across 10 Indian languages.
           </p>
           <div class="lang-tokens">
-            <span>hurt / bleeding</span><span>chot / ghayal / khoon</span><span>चोट / घायल</span>
+            <span>hurt / bleeding</span><span>chot / ghayal</span><span>चोट / घायल</span>
             <span>ಗಾಯ</span><span>காயம்</span><span>గాయం</span><span>জখম</span><span>ઈજા</span><span>പരിക്ക്</span><span>ਸੱਟ</span>
           </div>
         </div>
 
         <div class="sos-right">
           <div class="sos-sim-card bad">
-            <div class="sos-badge">TRIGGERED · PAUSED FOR 112</div>
-            <p>“ek aadmi ko chot lagi hai, khoon aa raha hai”</p>
-            <small>→ Screen switches to red Emergency View with one-tap <code>tel:112</code> button &amp; captured location.</small>
+            <div class="sos-badge">PAUSED · CALL 112</div>
+            <p>"ek aadmi ko chot lagi hai, khoon aa raha hai"</p>
+            <small>Switches the workbench to an emergency alert with a one-tap tel:112 call link.</small>
           </div>
           <div class="sos-sim-card good">
             <div class="ok-badge">NEGATION-AWARE · SAFE PASS</div>
-            <p>“koi ghayal nahi hai, nobody is hurt”</p>
-            <small>→ Negation guard prevents false 112 alarms and continues the claim smoothly.</small>
+            <p>"koi ghayal nahi hai, nobody is hurt"</p>
+            <small>Recognizes negation and continues intake without a false emergency pause.</small>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- SCROLL 6: GNANI AI NATIVE ARCHITECTURE -->
+  <!-- SCROLL 6: GNANI ARCHITECTURE -->
   <section id="architecture" class="band">
     <div class="container">
-      <div class="sec-head" data-zoom>
-        <span class="sec-tag">05 · GNANI AI NATIVE STACK</span>
-        <h2>100% Gnani Platform APIs. Zero Agent Builder.</h2>
-        <p>Put the workflow in code and use the model for language. Your Gnani key never leaves the Node.js server.</p>
+      <div class="sec-head centered" data-zoom>
+        <span class="sec-tag">05 · ARCHITECTURE</span>
+        <h2>Native Gnani AI Platform, zero Agent Builder</h2>
+        <p>Your API key stays strictly server-side in Node.js with automatic rate-limit retries.</p>
       </div>
 
       <div class="arch-grid">
         <article class="arch-card" data-zoom>
           <div class="arch-ver">STT · PRISMA V3.0</div>
-          <h3>Multilingual Ears Over Noise</h3>
-          <p>Supports both REST push-to-talk (<code>POST /stt/v3</code>) and real-time WebSocket streaming (<code>wss://api.vachana.ai/stt/v3/stream</code>) with <code>indic-auto</code>, <code>keyterms</code>, and <code>topic</code> context hints.</p>
+          <h3>Speech-to-Text</h3>
+          <p>Supports both REST push-to-talk (<code>/stt/v3</code>) and WebSocket streaming (<code>/stt/v3/stream</code>) with <code>indic-auto</code> and domain keyterms.</p>
           <code>model: "prisma-v3.0"</code>
         </article>
 
         <article class="arch-card" data-zoom>
           <div class="arch-ver">LLM · EVON V3.5</div>
-          <h3>Strictly Grounded Extraction</h3>
-          <p>Pass 1 extracts grounded JSON turn updates with zero hallucinated placeholders; Pass 2 crafts calm, <35-word spoken responses in the caller's language with automatic 429/503 retry backoff.</p>
+          <h3>Grounded Extraction &amp; Reply</h3>
+          <p>Pass 1 extracts strictly grounded turn updates; Pass 2 phrases brief spoken responses in the caller's language with 429/503 backoff.</p>
           <code>model: "evon-v3.5"</code>
         </article>
 
         <article class="arch-card" data-zoom>
           <div class="arch-ver">TTS · TIMBRE V3.0</div>
-          <h3>Natural Indian Neural Voice</h3>
-          <p>Synthesizes 24 kHz linear PCM WAV audio across 13 selectable Indian voices (<code>Shivani</code>, <code>Avinash</code>, <code>Lakshmi</code>, and more) with spelled-out IDs.</p>
+          <h3>Neural Voice Output</h3>
+          <p>Generates 24 kHz linear PCM WAV audio across 13 Indian voices with IDs expanded into spoken characters.</p>
           <code>model: "timbre-v3.0"</code>
         </article>
       </div>
     </div>
   </section>
 
-  <!-- SCROLL 7: NOISE LAB & PRODUCTION HARDENING -->
+  <!-- SCROLL 7: TESTING & DEPLOYMENT -->
   <section id="benchmarks" class="band">
     <div class="container">
-      <div class="sec-head" data-zoom>
-        <span class="sec-tag">06 · BUILT FOR REALITY</span>
-        <h2>Tested against traffic noise, edge cases, and live latency</h2>
+      <div class="sec-head centered" data-zoom>
+        <span class="sec-tag">06 · TESTING &amp; HARDENING</span>
+        <h2>Engineered for noisy environments and reliable demos</h2>
       </div>
 
       <div class="lab-grid">
         <div class="lab-card" data-zoom>
-          <h3>🚦 Built-In Traffic Noise Lab</h3>
-          <p>Toggle synthetic roadside traffic noise straight from the workbench header and speak over your speakers to test real-world Prisma accuracy live.</p>
+          <h3>Traffic Noise Simulator</h3>
+          <p>Play synthetic traffic noise directly from the workbench to test speech recognition accuracy under realistic roadside interference.</p>
         </div>
         <div class="lab-card" data-zoom>
-          <h3>🎛️ Live A/B Studio Controls</h3>
-          <p>Switch all 13 Timbre voices, toggle Prisma context hints (<code>on</code> / <code>off</code>), and switch REST vs WebSocket streaming without restarting the server.</p>
+          <h3>Live Gnani Studio Controls</h3>
+          <p>Switch all 13 Timbre voices, toggle Prisma context hints, and test live Evon and Timbre latency without restarting the server.</p>
         </div>
         <div class="lab-card" data-zoom>
-          <h3>🧪 18 Automated Unit &amp; Flow Tests</h3>
-          <p>Covers plate &amp; policy normalization, spoken-digit collapsing, multilingual injury net, promise guard, RFC 6455 WS frames, and full E2E flows.</p>
+          <h3>18 Automated Tests</h3>
+          <p>Unit and end-to-end tests verify plate normalization, spoken-digit collapsing, injury detection, promise filtering, and WebSocket framing.</p>
         </div>
         <div class="lab-card" data-zoom>
-          <h3>🐳 Zero-Dependency Docker Deploy</h3>
-          <p>Pure Node 18+ HTTP/WS server with zero npm runtime packages — deploy to any HTTPS host in seconds so phone microphones work smoothly.</p>
+          <h3>Zero-Dependency Docker</h3>
+          <p>Pure Node 18+ HTTP and WebSocket server with zero npm runtime dependencies, ready for HTTPS deployment.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- SCROLL 8: FINAL LAUNCH PORTAL -->
+  <!-- SCROLL 8: FINAL LAUNCH SECTION -->
   <section id="launch" class="band launch-band">
     <div class="container">
       <div class="launch-card" data-zoom>
         <div class="launch-content">
-          <span class="sec-tag">07 · READY TO TRY IT?</span>
-          <h2>Step into the ClaimSathi Workbench</h2>
+          <span class="sec-tag">07 · WORKBENCH</span>
+          <h2>Ready to file a claim by voice?</h2>
           <p>
-            No account, login, or setup friction. Open the dedicated voice workbench to speak over simulated traffic noise,
-            test Hindi &amp; Hinglish phrase chips, inspect live HSRP plate extraction, or configure your Gnani Studio settings.
+            Open the dedicated ClaimSathi Workbench to speak over simulated traffic noise, test sample Hinglish turns, inspect live HSRP plate extraction, and export verified JSON.
           </p>
-          <div class="launch-bullets">
-            <span>✓ Push-to-Talk &amp; Tap-to-Talk</span>
-            <span>✓ Live Waveform &amp; HSRP Plate</span>
-            <span>✓ Export Verified Claim JSON</span>
-          </div>
         </div>
         <div class="launch-action">
-          <a href="/app" class="btn-amber btn-xl">Launch ClaimSathi Workbench →</a>
-          <span class="launch-sub">Opens dedicated live intake workspace (<code>/app</code>)</span>
+          <a href="/app" class="btn-amber btn-hero">Open Voice Workbench</a>
+          <span class="launch-sub">No login required · Opens /app</span>
         </div>
       </div>
     </div>
   </section>
 </main>
 
-<!-- Full Website Footer -->
 <footer class="site-footer">
   <div class="footer-inner">
     <div class="footer-brand">
       <div class="brand-row">
         <span class="cs-logo-sm" aria-hidden="true">
-          <svg viewBox="0 0 40 40" width="28" height="28" fill="none">
-            <rect x="2" y="2" width="36" height="36" rx="10" fill="#ffb020"/>
-            <rect x="4.5" y="4.5" width="31" height="31" rx="8" fill="#0b0f18"/>
-            <path d="M18.6 14.5C17.4 13.2 15.6 12.6 13.8 12.9C10.9 13.4 9.2 16.1 9.2 20C9.2 23.9 11 26.7 13.9 27.1C15.7 27.4 17.5 26.8 18.6 25.4" stroke="#f8fafc" stroke-width="2.8" stroke-linecap="round"/>
-            <path d="M29.8 15.2C29.1 13.6 27.3 12.8 25.2 12.8C22.7 12.8 21.1 14.1 21.1 15.9C21.1 18.1 23.2 18.9 25.6 19.6C28.2 20.3 30.2 21.2 30.2 23.8C30.2 26 28.2 27.3 25.3 27.3C23 27.3 21.2 26.3 20.4 24.6" stroke="#ffb020" stroke-width="2.8" stroke-linecap="round"/>
+          <svg viewBox="0 0 40 40" width="26" height="26" fill="none">
+            <rect x="1.5" y="1.5" width="37" height="37" rx="9" fill="#0f1522" stroke="#2c374e" stroke-width="1.5"/>
+            <path d="M18.4 14.5C17.2 13.2 15.5 12.7 13.8 13C11 13.5 9.4 16.1 9.4 20C9.4 23.9 11.1 26.5 13.9 27C15.6 27.3 17.3 26.7 18.4 25.4" stroke="#f8fafc" stroke-width="2.8" stroke-linecap="round"/>
+            <path d="M29.6 15.2C28.9 13.7 27.2 12.9 25.2 12.9C22.8 12.9 21.2 14.2 21.2 15.9C21.2 18 23.2 18.8 25.5 19.5C28.1 20.2 30 21.1 30 23.7C30 25.9 28.1 27.1 25.3 27.1C23.1 27.1 21.3 26.2 20.5 24.5" stroke="#ffb020" stroke-width="2.8" stroke-linecap="round"/>
           </svg>
         </span>
         <b>ClaimSathi</b>
@@ -441,9 +403,9 @@
     <div class="footer-cols">
       <div class="f-col">
         <h4>Product</h4>
-        <a href="/app">Launch Workbench</a>
+        <a href="/app">Voice Workbench</a>
         <a href="#features">Capabilities</a>
-        <a href="#walkthrough">60s Walkthrough</a>
+        <a href="#walkthrough">Workflow</a>
         <a href="#safety">112 Safety Net</a>
       </div>
       <div class="f-col">
@@ -461,11 +423,11 @@
     </div>
   </div>
   <div class="footer-bottom">
-    <span>Built for <b>HackOdisha 6.0</b> · ClaimSathi (PS2 Voice Claim Intake)</span>
-    <span><a href="https://app.gnani.ai/voice" target="_blank" rel="noopener">Powered by Gnani AI ↗</a></span>
+    <span>Built for <b>HackOdisha 6.0</b> · ClaimSathi</span>
+    <span><a href="https://app.gnani.ai/voice" target="_blank" rel="noopener">Gnani AI Platform</a></span>
   </div>
 </footer>
 
-<script type="module" src="home.js"></script>
+<script src="home.js"></script>
 </body>
 </html>
