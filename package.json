@@ -1,0 +1,14 @@
+{
+  "name": "claimsathi",
+  "version": "1.1.0",
+  "description": "ClaimSathi - voice-first roadside motor insurance claim intake on the Gnani API Platform (Prisma + Evon + Timbre)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test test/lib.test.js test/flow.test.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT"
+}
